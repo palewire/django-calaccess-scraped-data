@@ -1,20 +1,16 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-Models for storing incumbent information scraped from the CAL-ACCESS website.
-"""
-from __future__ import unicode_literals
+"""Models for storing incumbent information scraped from the CAL-ACCESS website."""
+
 from django.db import models
+
 from .base import (
-    BaseScrapedModel,
     BaseScrapedElection,
+    BaseScrapedModel,
 )
 
 
 class Incumbent(BaseScrapedModel):
-    """
-    An incumbent state official scraped from the California Secretary of State's site.
-    """
+    """An incumbent state official scraped from the California Secretary of State's site."""
+
     session = models.IntegerField(
         verbose_name="session start year",
     )
@@ -35,14 +31,14 @@ class Incumbent(BaseScrapedModel):
         max_length=7,
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Return a readable name for the record."""
         return self.name
 
 
 class IncumbentElection(BaseScrapedElection):
-    """
-    An election day scraped as part of the `scrapecalaccessincumbents` command.
-    """
+    """An election day scraped as part of the `scrapecalaccessincumbents` command."""
+
     session = models.IntegerField(
         verbose_name="session start year",
     )
@@ -50,5 +46,6 @@ class IncumbentElection(BaseScrapedElection):
         verbose_name="election date",
     )
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Return a readable name for the record."""
         return self.name

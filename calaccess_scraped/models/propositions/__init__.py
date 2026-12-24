@@ -1,15 +1,11 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-Models for storing proposition information scraped from the CAL-ACCESS website.
-"""
-from .propositions import Proposition
-from .elections import PropositionElection
-from .committees import PropositionCommittee
+"""Models for storing proposition information scraped from the CAL-ACCESS website."""
 
+from .committees import PropositionCommittee
+from .elections import PropositionElection
+from .propositions import Proposition
 
 __all__ = (
-    'Proposition',
-    'PropositionElection',
-    'PropositionCommittee',
+    "Proposition",
+    "PropositionCommittee",
+    "PropositionElection",
 )

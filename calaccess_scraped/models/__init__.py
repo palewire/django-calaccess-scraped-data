@@ -1,19 +1,16 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-Import all of the models from submodules and thread them together.
-"""
+"""Import all of the models from submodules and thread them together."""
+
 from .base import (
-    CalAccessMetaClass,
-    CalAccessBaseModel,
-    BaseScrapedModel,
-    BaseScrapedElection,
     BaseScrapedCommittee,
+    BaseScrapedElection,
+    BaseScrapedModel,
+    CalAccessBaseModel,
+    CalAccessMetaClass,
 )
 from .candidates import (
     Candidate,
-    CandidateElection,
     CandidateCommittee,
+    CandidateElection,
 )
 from .incumbents import (
     Incumbent,
@@ -21,24 +18,24 @@ from .incumbents import (
 )
 from .propositions import (
     Proposition,
-    PropositionElection,
     PropositionCommittee,
+    PropositionElection,
 )
 from .tracking import ScrapedDataVersion
 
 __all__ = (
-    'CalAccessMetaClass',
-    'CalAccessBaseModel',
-    'BaseScrapedModel',
-    'BaseScrapedElection',
-    'BaseScrapedCommittee',
-    'Proposition',
-    'PropositionElection',
-    'PropositionCommittee',
-    'Candidate',
-    'CandidateElection',
-    'CandidateCommittee',
-    'Incumbent',
-    'IncumbentElection',
-    'ScrapedDataVersion',
+    "BaseScrapedCommittee",
+    "BaseScrapedElection",
+    "BaseScrapedModel",
+    "CalAccessBaseModel",
+    "CalAccessMetaClass",
+    "Candidate",
+    "CandidateCommittee",
+    "CandidateElection",
+    "Incumbent",
+    "IncumbentElection",
+    "Proposition",
+    "PropositionCommittee",
+    "PropositionElection",
+    "ScrapedDataVersion",
 )

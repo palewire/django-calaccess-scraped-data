@@ -1,41 +1,158 @@
-name: Tests
+name: Testing and distribution
+
+permissions:
+  contents: read
+
 on:
   push:
+  pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  tests:
-    name: "Tests"
+  check:
+    name: Check project
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout the repo
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
-          python-version: '3.9'
-          cache: 'pipenv'
+          persist-credentials: false
 
-      - id: install-pipenv
-        name: Install pipenv
-        run: curl https://raw.githubusercontent.com/pypa/pipenv/master/get-pipenv.py | python
-        shell: bash
+      - id: install-uv
+        name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # Exact uv version. Bump by hand; Dependabot does not track it.
+          version: "0.13.8"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install Python dependencies
+        run: make install-dev
+
+      - name: Run static checks
+        run: make check
+
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+  test-python:
+    name: Test Python code
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: install-uv
+        name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # Exact uv version. Bump by hand; Dependabot does not track it.
+          version: "0.13.8"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - id: install-python
+        name: Install Python
+        run: uv python install ${{ matrix.python }}
 
       - id: install-python-dependencies
         name: Install Python dependencies
-        run: pipenv install --dev
-        shell: bash
+        run: make install-test UV_PYTHON=${{ matrix.python }}
 
-      - name: Set up PostgreSQL
-        uses: harmon758/postgresql-action@v1
+      - id: tests
+        name: Run tests
+        run: make test UV_PYTHON=${{ matrix.python }}
+
+      - name: Verify package distribution
+        if: matrix.python == '3.14'
+        run: make package-check
+
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+  test-django:
+    name: Test Django ${{ matrix.django }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - django: "4.2"
+            python: "3.11"
+          - django: "5.2"
+            python: "3.12"
+          - django: "6.0"
+            python: "3.14"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
-          postgresql version: '11'
-          postgresql: calaccess_scraped
-          postgresql user: postgres
-          postgresql password: postgres
+          persist-credentials: false
 
-      - name: Test
-        run: |
-          cp example/project/settings_postgresql.py.template example/project/settings_local.py
-          make test
+      - id: install-uv
+        name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # Exact uv version. Bump by hand; Dependabot does not track it.
+          version: "0.13.8"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - id: install-python
+        name: Install Python
+        run: uv python install ${{ matrix.python }}
+
+      - name: Install Python dependencies
+        run: make install-test UV_PYTHON=${{ matrix.python }}
+
+      - name: Run tests against this Django release
+        run: uv run --no-sync --with "django==${{ matrix.django }}.*" --python ${{ matrix.python }} pytest
+
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+  test-build:
+    name: Build Python package
+    runs-on: ubuntu-latest
+    needs: [check, test-python, test-django]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          # setuptools_scm reads the version from git tags.
+          fetch-depth: 0
+
+      - id: install-uv
+        name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # Exact uv version. Bump by hand; Dependabot does not track it.
+          version: "0.13.8"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install Python dependencies
+        run: make install-dev
+
+      - name: Build release
+        run: make build
+
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+      - name: Save artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-release-${{ github.run_number }}
+          path: ./dist
+          if-no-files-found: error
