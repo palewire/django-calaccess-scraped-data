@@ -98,7 +98,7 @@ class Command(CalAccessCommand):
                 html = f.read()
 
             prop_soup = BeautifulSoup(html, "html.parser")
-            for table in prop_soup.findAll("table", cellpadding="4"):
+            for table in prop_soup.find_all("table", cellpadding="4"):
                 for row in table.find_all("tr")[1:]:
                     cell_list = row.find_all("td")
                     committee_dict = dict(

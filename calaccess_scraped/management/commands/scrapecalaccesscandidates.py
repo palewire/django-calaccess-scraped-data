@@ -55,7 +55,7 @@ class Command(CalAccessCommand):
             election_list.append(election_dict)
 
             # Parse out the candidates
-            for section in soup.findAll("a", {"name": re.compile(r"[a-z]+")}):
+            for section in soup.find_all("a", {"name": re.compile(r"[a-z]+")}):
                 # Check that this data matches the structure we expect.
                 section_name_el = section.find("span", {"class": "hdr14"})
 
@@ -64,7 +64,7 @@ class Command(CalAccessCommand):
                     continue
 
                 # Loop through all the rows in the section table
-                for office in section.findAll("td"):
+                for office in section.find_all("td"):
                     # Check that this data matches the structure we expect.
                     title_el = office.find("span", {"class": "hdr13"})
 
@@ -73,7 +73,7 @@ class Command(CalAccessCommand):
                         continue
 
                     # Pull the candidates out
-                    for c in office.findAll("a", {"class": "sublink2"}):
+                    for c in office.find_all("a", {"class": "sublink2"}):
                         candidate_dict = dict(
                             office=title_el.text.strip(),
                             election_id=election_id,
@@ -83,7 +83,7 @@ class Command(CalAccessCommand):
                         )
                         candidate_list.append(candidate_dict)
 
-                    for c in office.findAll("span", {"class": "txt7"}):
+                    for c in office.find_all("span", {"class": "txt7"}):
                         candidate_dict = dict(
                             office=title_el.text.strip(),
                             election_id=election_id,

@@ -53,3 +53,13 @@ def test_scraper_reproduces_saved_csv(command, module, files, tmp_path, monkeypa
 def test_directories_exist():
     assert Path(get_data_directory()).is_dir()
     assert Path(get_html_directory()).is_dir()
+
+
+@pytest.mark.filterwarnings("error:.*findAll.*:DeprecationWarning")
+@pytest.mark.parametrize(("command", "module", "files"), SCRAPERS)
+def test_scrapers_avoid_deprecated_findall(
+    command, module, files, tmp_path, monkeypatch
+):
+    """The scrapers use find_all, since Beautiful Soup deprecated the findAll spelling."""
+    monkeypatch.setattr(module.Command, "data_dir", str(tmp_path))
+    call_command(command, verbosity=0)
