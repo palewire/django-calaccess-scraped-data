@@ -1,8 +1,7 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Import all of the models from submodules and thread them together.
 """
+
 from .base import (
     CalAccessMetaClass,
     CalAccessBaseModel,
@@ -27,18 +26,18 @@ from .propositions import (
 from .tracking import ScrapedDataVersion
 
 __all__ = (
-    'CalAccessMetaClass',
-    'CalAccessBaseModel',
-    'BaseScrapedModel',
-    'BaseScrapedElection',
-    'BaseScrapedCommittee',
-    'Proposition',
-    'PropositionElection',
-    'PropositionCommittee',
-    'Candidate',
-    'CandidateElection',
-    'CandidateCommittee',
-    'Incumbent',
-    'IncumbentElection',
-    'ScrapedDataVersion',
+    "BaseScrapedCommittee",
+    "BaseScrapedElection",
+    "BaseScrapedModel",
+    "CalAccessBaseModel",
+    "CalAccessMetaClass",
+    "Candidate",
+    "CandidateCommittee",
+    "CandidateElection",
+    "Incumbent",
+    "IncumbentElection",
+    "Proposition",
+    "PropositionCommittee",
+    "PropositionElection",
+    "ScrapedDataVersion",
 )

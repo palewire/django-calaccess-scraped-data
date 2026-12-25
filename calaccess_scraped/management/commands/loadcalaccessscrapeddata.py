@@ -1,8 +1,7 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Run all scraper commands.
 """
+
 # Files
 import os
 import csv
@@ -20,6 +19,7 @@ class Command(CalAccessCommand):
     """
     Run all scraper commands.
     """
+
     help = "Scrape CAL-ACCESS data and sync it with the database"
     data_dir = get_data_directory()
 
@@ -28,11 +28,11 @@ class Command(CalAccessCommand):
         Adds custom arguments specific to this command.
         """
         parser.add_argument(
-            '--flush',
-            action='store_true',
-            dest='force_flush',
+            "--flush",
+            action="store_true",
+            dest="force_flush",
             default=False,
-            help='Flush database tables'
+            help="Flush database tables",
         )
 
     def handle(self, *args, **options):
@@ -70,10 +70,14 @@ class Command(CalAccessCommand):
         """
         file_name = "{}Item.csv".format(model().klass_name)
         file_path = os.path.join(self.data_dir, file_name)
-        with open(file_path, 'r') as file_obj:
+        with open(file_path, "r") as file_obj:
             file_reader = list(csv.DictReader(file_obj))
             if self.verbosity:
-                self.log("Syncing {} {} scraped items".format(len(file_reader), model().klass_name))
+                self.log(
+                    "Syncing {} {} scraped items".format(
+                        len(file_reader), model().klass_name
+                    )
+                )
             return file_reader
 
     def save_row(self, model, **row):
@@ -82,7 +86,7 @@ class Command(CalAccessCommand):
         """
         obj, created = model.objects.get_or_create(**row)
         if created and self.verbosity > 2:
-            self.log('Created {}: {}'.format(obj.klass_name, obj))
+            self.log("Created {}: {}".format(obj.klass_name, obj))
         if not created:
             obj.last_modified = now()
             obj.save()
@@ -93,61 +97,65 @@ class Command(CalAccessCommand):
         """
         # Load the models one by one.
         for d in self.open_csv(models.PropositionElection):
-            self.save_row(models.PropositionElection, name=d['name'], url=d['url'])
+            self.save_row(models.PropositionElection, name=d["name"], url=d["url"])
 
         for d in self.open_csv(models.Proposition):
             self.save_row(
                 models.Proposition,
-                name=d['name'],
-                scraped_id=d['id'],
-                url=d['url'],
-                election=models.PropositionElection.objects.get(name=d['election_name'])
+                name=d["name"],
+                scraped_id=d["id"],
+                url=d["url"],
+                election=models.PropositionElection.objects.get(
+                    name=d["election_name"]
+                ),
             )
 
         for d in self.open_csv(models.PropositionCommittee):
             self.save_row(
                 models.PropositionCommittee,
-                name=d['name'],
-                scraped_id=d['id'],
-                position=d['position'],
-                url=d['url'],
-                proposition=models.Proposition.objects.get(name=d['proposition_name'])
+                name=d["name"],
+                scraped_id=d["id"],
+                position=d["position"],
+                url=d["url"],
+                proposition=models.Proposition.objects.get(name=d["proposition_name"]),
             )
 
         for d in self.open_csv(models.IncumbentElection):
             self.save_row(
                 models.IncumbentElection,
-                session=d['session'],
-                name=d['name'],
-                date=d['date'],
-                url=d['url'],
+                session=d["session"],
+                name=d["name"],
+                date=d["date"],
+                url=d["url"],
             )
 
         for d in self.open_csv(models.Incumbent):
             self.save_row(
                 models.Incumbent,
-                session=d['session'],
-                category=d['category'],
-                office_name=d['office'],
-                name=d['name'],
-                url=d['url'],
-                scraped_id=d['id']
+                session=d["session"],
+                category=d["category"],
+                office_name=d["office"],
+                name=d["name"],
+                url=d["url"],
+                scraped_id=d["id"],
             )
 
         for d in self.open_csv(models.CandidateElection):
             self.save_row(
                 models.CandidateElection,
-                name=d['name'],
-                scraped_id=d['id'],
-                url=d['url'],
+                name=d["name"],
+                scraped_id=d["id"],
+                url=d["url"],
             )
 
         for d in self.open_csv(models.Candidate):
             self.save_row(
                 models.Candidate,
-                name=d['name'],
-                scraped_id=d['id'],
-                office_name=d['office'],
-                url=d['url'],
-                election=models.CandidateElection.objects.get(scraped_id=d['election_id']),
+                name=d["name"],
+                scraped_id=d["id"],
+                office_name=d["office"],
+                url=d["url"],
+                election=models.CandidateElection.objects.get(
+                    scraped_id=d["election_id"]
+                ),
             )

@@ -1,8 +1,7 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Base models for storing information scraped from the CAL-ACCESS website.
 """
+
 from __future__ import unicode_literals
 import textwrap
 from django.db import models
@@ -16,6 +15,7 @@ class CalAccessMetaClass(ModelBase):
 
     Automatically configures Meta attributes common to all models.
     """
+
     def __new__(cls, name, bases, attrs):
         """
         Override the default __new__ behavior.
@@ -43,6 +43,7 @@ class CalAccessBaseModel(models.Model):
     """
     An abstract model with some tricks we'll reuse.
     """
+
     __metaclass__ = CalAccessMetaClass
 
     def doc(self):
@@ -50,7 +51,7 @@ class CalAccessBaseModel(models.Model):
         Return the model's docstring as a readable string ready to print.
         """
         if self.__doc__.startswith(self.klass_name):
-            return ''
+            return ""
         return textwrap.dedent(self.__doc__).strip()
 
     @property
@@ -91,14 +92,16 @@ class CalAccessBaseModel(models.Model):
         """
         Meta model options.
         """
+
         abstract = True
-        app_label = 'calaccess_scraped'
+        app_label = "calaccess_scraped"
 
 
 class BaseScrapedModel(CalAccessBaseModel):
     """
     Abstract base model from which all scraped models inherit.
     """
+
     url = models.URLField(max_length=2000, null=True)
     created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)
@@ -107,6 +110,7 @@ class BaseScrapedModel(CalAccessBaseModel):
         """
         Model options.
         """
+
         abstract = True
 
 
@@ -118,12 +122,14 @@ class BaseScrapedElection(BaseScrapedModel):
     scraped as part of the candidates scraper, and one for elections scraped
     as part of the propositions scraper.
     """
+
     name = models.CharField(max_length=200)
 
     class Meta:
         """
         Model options.
         """
+
         abstract = True
 
 
@@ -135,17 +141,15 @@ class BaseScrapedCommittee(BaseScrapedModel):
     scraped as part of the candidates scraper, and one for committees scraped
     as part of the propositions scraper.
     """
-    name = models.CharField(
-        verbose_name="committee name",
-        max_length=500
-    )
+
+    name = models.CharField(verbose_name="committee name", max_length=500)
     scraped_id = models.CharField(
-        verbose_name="committee identification number",
-        max_length=7
+        verbose_name="committee identification number", max_length=7
     )
 
     class Meta:
         """
         Model options.
         """
+
         abstract = True
