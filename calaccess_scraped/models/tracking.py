@@ -58,7 +58,7 @@ class ScrapedDataVersion(models.Model):
 
         Return True or False.
         """
-        if self.process_start_datetime and not self.update_finish_datetime:
+        if self.process_start_datetime and not self.process_finish_datetime:
             is_stalled = True
         else:
             is_stalled = False

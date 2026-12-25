@@ -234,13 +234,6 @@ include = ["calaccess_scraped/management/commands/loadcalaccessscrapeddata.py"]
 [tool.ty.overrides.rules]
 unsupported-operator = "ignore"
 
-# Temporary: the next commit fixes the field name this reports.
-[[tool.ty.overrides]]
-include = ["calaccess_scraped/models/tracking.py"]
-
-[tool.ty.overrides.rules]
-missing-attribute = "ignore"
-
 [tool.deptry]
 extend_exclude = ["example"]
 
