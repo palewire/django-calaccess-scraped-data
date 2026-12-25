@@ -75,9 +75,9 @@ class Command(CalAccessCommand):
                     office = td.find("span", class_="txt7").text.strip()
                     for a in td.find_all("a", class_="sublink2"):
                         incumbent_dict = {
-                            "id": re.search(r"&id=(\d+)", a["href"].strip()).groups()[
-                                0
-                            ],
+                            "id": self.get_group(
+                                re.search(r"&id=(\d+)", a["href"].strip())
+                            ),
                             "session": int(election_id),
                             "category": category,
                             "office": office,

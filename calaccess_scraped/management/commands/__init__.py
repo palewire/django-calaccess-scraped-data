@@ -84,5 +84,17 @@ class CalAccessCommand(BaseCommand):
         self.stdout.write("Duration: {}".format(str(duration)))
         logger.debug("Duration: {}".format(str(duration)))
 
+    @staticmethod
+    def get_group(match, group=1):
+        """
+        Return a group from a regular expression match.
+
+        Raises a ValueError that says what went wrong if the page did not
+        match the expected pattern, instead of an AttributeError on None.
+        """
+        if match is None:
+            raise ValueError("The page did not match the expected pattern.")
+        return match.group(group)
+
     def __str__(self):
         return re.sub(r"(.+\.)*", "", self.__class__.__module__)

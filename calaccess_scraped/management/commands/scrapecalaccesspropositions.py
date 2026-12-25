@@ -57,7 +57,7 @@ class Command(CalAccessCommand):
                         url="http://cal-access.sos.ca.gov/Campaign/Measures/"
                         + a["href"],
                         election_name=election_dict["name"],
-                        id=re.match(r".+id=(\d+)", a["href"]).group(1),
+                        id=self.get_group(re.match(r".+id=(\d+)", a["href"])),
                         name=a.text,
                     )
                     prop_list.append(prop_dict)

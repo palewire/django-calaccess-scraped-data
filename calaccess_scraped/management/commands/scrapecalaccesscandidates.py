@@ -77,7 +77,7 @@ class Command(CalAccessCommand):
                         candidate_dict = dict(
                             office=title_el.text.strip(),
                             election_id=election_id,
-                            id=re.match(r".+id=(\d+)", c["href"]).group(1),
+                            id=self.get_group(re.match(r".+id=(\d+)", c["href"])),
                             name=c.text.strip(),
                             url=url,
                         )
