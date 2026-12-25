@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing committee information scraped from the CAL-ACCESS website.
 """
