@@ -3,6 +3,7 @@
 """
 Utilities common to all administration panels.
 """
+
 from __future__ import unicode_literals
 from django.contrib import admin
 
@@ -11,6 +12,7 @@ class BaseAdmin(admin.ModelAdmin):
     """
     Parent class with attributes common to all CAL-ACCESS data models.
     """
+
     save_on_top = True
 
     def get_readonly_fields(self, *args, **kwargs):

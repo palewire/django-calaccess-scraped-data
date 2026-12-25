@@ -3,11 +3,13 @@
 """
 Base classes for custom management commands.
 """
+
 import re
 import logging
 from django.utils import timezone
 from django.utils.termcolors import colorize
 from django.core.management.base import BaseCommand
+
 logger = logging.getLogger(__name__)
 
 
@@ -15,6 +17,7 @@ class CalAccessCommand(BaseCommand):
     """
     Base class for all custom CalAccess-related management commands.
     """
+
     def handle(self, *args, **options):
         """
         Sets options common to all commands.
@@ -35,7 +38,7 @@ class CalAccessCommand(BaseCommand):
         Writes out a string to stdout formatted to look like a header.
         """
         logger.debug(string)
-        if not getattr(self, 'no_color', None):
+        if not getattr(self, "no_color", None):
             string = colorize(string, fg="cyan", opts=("bold",))
         self.stdout.write(string)
 
@@ -44,7 +47,7 @@ class CalAccessCommand(BaseCommand):
         Writes out a string to stdout formatted to look like a standard line.
         """
         logger.debug(string)
-        if not getattr(self, 'no_color', None):
+        if not getattr(self, "no_color", None):
             string = colorize("%s" % string, fg="white")
         self.stdout.write(string)
 
@@ -53,7 +56,7 @@ class CalAccessCommand(BaseCommand):
         Writes out a string to stdout formatted green to communicate success.
         """
         logger.debug(string)
-        if not getattr(self, 'no_color', None):
+        if not getattr(self, "no_color", None):
             string = colorize(string, fg="green")
         self.stdout.write(string)
 
@@ -62,7 +65,7 @@ class CalAccessCommand(BaseCommand):
         Writes string to stdout formatted yellow to communicate a warning.
         """
         logger.warn(string)
-        if not getattr(self, 'no_color', None):
+        if not getattr(self, "no_color", None):
             string = colorize(string, fg="yellow")
         self.stdout.write(string)
 
@@ -71,7 +74,7 @@ class CalAccessCommand(BaseCommand):
         Writes string to stdout formatted red to communicate failure.
         """
         logger.error(string)
-        if not getattr(self, 'no_color', None):
+        if not getattr(self, "no_color", None):
             string = colorize(string, fg="red")
         self.stdout.write(string)
 
@@ -80,8 +83,8 @@ class CalAccessCommand(BaseCommand):
         Calculates how long command has been running and writes it to stdout.
         """
         duration = timezone.now() - self.start_datetime
-        self.stdout.write('Duration: {}'.format(str(duration)))
-        logger.debug('Duration: {}'.format(str(duration)))
+        self.stdout.write("Duration: {}".format(str(duration)))
+        logger.debug("Duration: {}".format(str(duration)))
 
     def __str__(self):
-        return re.sub(r'(.+\.)*', '', self.__class__.__module__)
+        return re.sub(r"(.+\.)*", "", self.__class__.__module__)

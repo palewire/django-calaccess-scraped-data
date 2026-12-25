@@ -3,6 +3,7 @@
 """
 Import all of the admins from submodules and thread them together.
 """
+
 from .base import BaseAdmin
 from .candidates import (
     CandidateElectionAdmin,
@@ -23,14 +24,14 @@ from .tracking import (
 )
 
 __all__ = (
-    'BaseAdmin',
-    'ScrapedDataVersionAdmin',
-    'CandidateElectionAdmin',
-    'CandidateAdmin',
-    'CandidateCommitteeAdmin',
-    'IncumbentElectionAdmin',
-    'IncumbentAdmin',
-    'PropositionElectionAdmin',
-    'PropositionAdmin',
-    'PropositionCommitteeAdmin',
+    "BaseAdmin",
+    "CandidateAdmin",
+    "CandidateCommitteeAdmin",
+    "CandidateElectionAdmin",
+    "IncumbentAdmin",
+    "IncumbentElectionAdmin",
+    "PropositionAdmin",
+    "PropositionCommitteeAdmin",
+    "PropositionElectionAdmin",
+    "ScrapedDataVersionAdmin",
 )

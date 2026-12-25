@@ -3,6 +3,7 @@
 """
 Models for storing incumbent information scraped from the CAL-ACCESS website.
 """
+
 from __future__ import unicode_literals
 from django.db import models
 from .base import (
@@ -15,6 +16,7 @@ class Incumbent(BaseScrapedModel):
     """
     An incumbent state official scraped from the California Secretary of State's site.
     """
+
     session = models.IntegerField(
         verbose_name="session start year",
     )
@@ -43,6 +45,7 @@ class IncumbentElection(BaseScrapedElection):
     """
     An election day scraped as part of the `scrapecalaccessincumbents` command.
     """
+
     session = models.IntegerField(
         verbose_name="session start year",
     )
