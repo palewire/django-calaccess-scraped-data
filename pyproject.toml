@@ -130,7 +130,6 @@ ignore = [
 ]
 "calaccess_scraped/management/commands/__init__.py" = [
     "G001",    # Duration message is built with str.format; harmless, left as is
-    "G010",    # logger.warn is fixed in its own commit
 ]
 
 [tool.ruff.format]
